@@ -1,5 +1,7 @@
 # pstack × Codex 工具對照與實戰指南
 
+🌐 **線上網頁直接瀏覽**：[https://kakacf.github.io/pstack-codex-guide/](https://kakacf.github.io/pstack-codex-guide/)
+
 將 [michael-denyer/pstack-claude `v0.9.176`](https://github.com/michael-denyer/pstack-claude/blob/v0.9.176/plugins/pstack/skills/poteto-mode/references/codex-tools.md) 的 `codex-tools.md` 整理為繁體中文互動式靜態網頁，方便在使用 Codex 執行 `pstack` 時快速查閱：
 
 - **情境速查**：依常見卡關情境快速定位對照規則與技能特例。
@@ -10,7 +12,8 @@
 
 ## 線上閱讀
 
-👉 https://kakacf.github.io/pstack-codex-guide/
+- 完整指南：[https://kakacf.github.io/pstack-codex-guide/](https://kakacf.github.io/pstack-codex-guide/)
+- 技能特例直達範例（`why`）：[https://kakacf.github.io/pstack-codex-guide/#skill-why](https://kakacf.github.io/pstack-codex-guide/#skill-why)
 
 ## 本機預覽
 
