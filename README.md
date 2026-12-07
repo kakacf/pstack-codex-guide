@@ -8,10 +8,14 @@
 - **21 個技能 Codex 特例探索器**：支援搜尋、分類、`#skill-<name>` 錨點自動展開與一鍵複製指令。
 - **模型配置、Hook 與沙盒權限**：整理 `[permissions.pstack]` 設定、`AGENTS.md` 對應與隨附腳本。
 
+## 線上閱讀
+
+👉 https://kakacf.github.io/pstack-codex-guide/
+
 ## 本機預覽
 
 ```bash
-python -m http.server 8765
+python -m http.server 8765 --bind 127.0.0.1
 ```
 
 接著在瀏覽器開啟 `http://localhost:8765`。
