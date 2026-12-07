@@ -1,124 +1,124 @@
-// 情境速查資料
+// 情境速查資料（白話 + 舉例）
 const SCENARIOS = {
   subagent: {
-    title: "改用 spawn_agent 派發子代理，並手動建立獨立 Worktree",
-    body: "Codex 的 spawn_agent 本身就會與當前回合並行，不需要 run_in_background；沒有 poteto-agent 類型，請在 prompt 指示子代理先完整閱讀 poteto-mode 技能。若子代理需要改檔，務必先用 git worktree add -b 建立獨立工作樹。",
+    title: "改用 spawn_agent 開小幫手，寫扣前先各自開獨立資料夾",
+    body: "Codex 的 spawn_agent 本來就會同步並發，不用找背景參數。但 Codex 沒有自動開獨立 worktree 的功能，舉例：你要派 A 修登入、B 修結帳，請先用 git worktree add 幫他們各建一個資料夾，再把路徑寫進任務裡，才不會互相蓋掉檔案。",
     links: [
-      { label: "查看代理生命週期 ↗", href: "#agents" },
-      { label: "swarm 特例 ↗", href: "#skill-swarm" },
-      { label: "工具動作對照 ↗", href: "#tools" }
+      { label: "看怎麼開小幫手 ↗", href: "#agents" },
+      { label: "swarm 團隊分工舉例 ↗", href: "#skill-swarm" },
+      { label: "工具名稱對照表 ↗", href: "#tools" }
     ]
   },
   principle: {
-    title: "用 shell 直接讀取被隱藏的 Principle 檔案",
-    body: "principle-* 葉節點因 agents/openai.yaml 設定不會出現在 Codex 的技能清單中。請用 shell 直接讀取 <poteto-mode-dir>/../principle-<title>/SKILL.md；若技能參照了 loop 或 run 等 Claude 內建技能，請見工具對照表的「驅動與內建技能」分類。",
+    title: "選單點不到時，直接叫 Codex 用 shell 打開檔案看",
+    body: "pstack 裡的「工程原則（principle-*）」故意被設定成不在 Codex 技能選單顯示，避免選單太長。舉例：技能叫你看 principle-laziness，你只要用 shell 去讀 <poteto-mode資料夾>/../principle-laziness/SKILL.md 就好。",
     links: [
-      { label: "查看 Principle 讀取對照 ↗", href: "#tools" },
+      { label: "看 Principle 讀取方式 ↗", href: "#tools" },
       { label: "figure-it-out 特例 ↗", href: "#skill-figure-it-out" },
       { label: "typescript-best-practices ↗", href: "#skill-typescript-best-practices" }
     ]
   },
   session: {
-    title: "改讀 $CODEX_HOME/sessions 與 SQLite 狀態索引",
-    body: "不可讀取 ~/.claude/projects/（那是 Claude Code 的紀錄）。Codex 的對話紀錄位於 ${CODEX_HOME:-~/.codex}/sessions/YYYY/MM/DD/（與 archived_sessions/），且 revert 後需透過 state 資料庫的 threads.rollout_path 依 thread ID 對應，不能只靠檔名順序或修改時間。",
+    title: "Codex 的對話紀錄不在 ~/.claude，要去 ~/.codex/sessions 找",
+    body: "~/.claude/projects/ 是給 Claude Code 用的，Codex 讀不到那裡。Codex 的對話紀錄放在 ~/.codex/sessions/年/月/日/。舉例：如果你用過 thread/revert 退回過對話，資料夾裡會同時留著舊檔跟新檔，要靠 state 資料庫的 threads.rollout_path 才能認出最新那份。",
     links: [
-      { label: "recall 紀錄搜尋特例 ↗", href: "#skill-recall" },
+      { label: "recall 翻舊紀錄特例 ↗", href: "#skill-recall" },
       { label: "show-me-your-work 審計 ↗", href: "#skill-show-me-your-work" },
-      { label: "automate-me 挖礦範圍 ↗", href: "#skill-automate-me" }
+      { label: "automate-me 提煉自動化 ↗", href: "#skill-automate-me" }
     ]
   },
   model: {
-    title: "檢查 Schema 後代入 Codex 模型與 codex-session-effort.mjs",
-    body: "先確認 spawn_agent 是否暴露 model 與 reasoning_effort 欄位。需要繼承當前 session 的 effort 時，每回合都要執行 node <poteto-mode-dir>/scripts/codex-session-effort.mjs，不可猜測或沿用上一回合的值；多模型面板請使用不同系列的 Codex 模型。",
+    title: "把 Claude 型號換成你的 Codex 型號，思考深度用腳本查",
+    body: "技能裡寫的 sonnet/opus 在 Codex 不能用，請透過 /setup-pstack 換成你設定的 Codex 型號（例如 gpt-6.2-sol）。要開小幫手前，記得跑一次 codex-session-effort.mjs 取得當前的思考深度（reasoning_effort），不要用猜的。",
     links: [
-      { label: "模型與 Effort 配置 ↗", href: "#setup" },
-      { label: "arena 跨模型裁判 ↗", href: "#skill-arena" },
-      { label: "interrogate 對抗面板 ↗", href: "#skill-interrogate" }
+      { label: "模型與設定檔說明 ↗", href: "#setup" },
+      { label: "arena 多模型對戰 ↗", href: "#skill-arena" },
+      { label: "interrogate 對抗詰問 ↗", href: "#skill-interrogate" }
     ]
   },
   sandbox: {
-    title: "依 Approval Policy 申請提權或設定 [permissions.pstack]",
-    body: "workspace-write 沙盒會將 .git 設為唯讀，導致 resume.mjs begin/publish 寫入共用目錄時回傳 EPERM。若為 on-request 請用 require_escalated 申請授權；若為 never 請在 ~/.codex/config.toml 設定 [permissions.pstack] 並搭配 codex exec -c 'default_permissions=\"pstack\"'。",
+    title: "存檔被沙盒擋住（EPERM）時，按允許提權或寫白名單",
+    body: "Codex 預設把 .git 鎖成唯讀，所以 resume.mjs begin/publish 想把進度存進 .git/pstack 時會失敗。互動模式請按允許提權；全自動模式則在 ~/.codex/config.toml 加一段 [permissions.pstack] 白名單放行那個資料夾。",
     links: [
-      { label: "沙盒權限設定範例 ↗", href: "#sandbox" },
+      { label: "看沙盒白名單寫法 ↗", href: "#sandbox" },
       { label: "隨附腳本說明 ↗", href: "#sandbox" }
     ]
   },
   skill: {
-    title: "檢查 21 個有 Codex 額外規則的技能卡片",
-    body: "例如 why 需從 Codex 暴露的工具清單列舉 MCP 伺服器（不看 .mcp.json）；reflect 不可編輯 plugins/cache 內的安裝檔，而應複製到 .agents/skills/ 或 ~/.codex/skills/。點擊下方探索器或直接跳轉對應技能卡片。",
+    title: "檢查 21 個有額外規矩的技能（例如 why、reflect、arena）",
+    body: "舉例：用 why 查 MCP 工具時，要看 Codex 目前實際連上的工具清單，而不是去讀 .mcp.json；用 reflect 更新技能時，不能直接改 plugins/cache 裡面的檔案，要複製到專案的 .agents/skills/ 才有效。",
     links: [
       { label: "why 追查理由 ↗", href: "#skill-why" },
-      { label: "reflect 反思與儲存位置 ↗", href: "#skill-reflect" },
-      { label: "探索全部 21 個技能 ↓", href: "#skills" }
+      { label: "reflect 反思與存檔位置 ↗", href: "#skill-reflect" },
+      { label: "看全部 21 個技能 ↓", href: "#skills" }
     ]
   }
 };
 
-// 16 項工具動作 + 4 項驅動與內建技能對照
+// 16 項工具動作 + 4 項驅動與內建技能對照（白話 + 舉例）
 const TOOLS = [
-  { cat: "files", catLabel: "檔案與搜尋", action: "讀取檔案", codex: "shell（cat, head, tail）", detail: "直接以 shell 指令讀取檔案內容與指定行數。" },
-  { cat: "files", catLabel: "檔案與搜尋", action: "建立 / 編輯 / 刪除檔案", codex: "apply_patch", detail: "統一透過 apply_patch 進行檔案變更。" },
-  { cat: "files", catLabel: "檔案與搜尋", action: "執行 Shell 指令", codex: "shell", detail: "直接呼叫 shell 工具。" },
-  { cat: "files", catLabel: "檔案與搜尋", action: "搜尋檔案內容 / 尋找檔案", codex: "shell（rg, grep, find, ls）", detail: "使用終端機搜尋工具替代 Claude 的 Grep/Glob。" },
-  { cat: "files", catLabel: "檔案與搜尋", action: "抓取網頁 URL", codex: "shell 搭配 curl / wget", detail: "在終端機中抓取遠端內容。" },
-  { cat: "files", catLabel: "檔案與搜尋", action: "網路搜尋", codex: "web_search", detail: "直接對應 Codex 的 web_search 工具。" },
-  { cat: "drivers", catLabel: "技能與原理", action: "呼叫技能（Skill / /command）", codex: "原生載入技能", detail: "Codex 會原生載入技能，直接依呈現的指示執行即可。" },
-  { cat: "drivers", catLabel: "技能與原理", action: "讀取 Principle 葉節點（principle-<title>）", codex: "shell 讀取 SKILL.md", detail: "因 agents/openai.yaml 會隱藏葉節點，請用 shell 讀取 <poteto-mode-dir>/../principle-<title>/SKILL.md（kebab-case）。" },
-  { cat: "agents", catLabel: "子代理與任務", action: "派發子代理（Agent / Task）", codex: "spawn_agent", detail: "預設即與當前回合並行，需檢查暴露的 Schema 欄位。" },
-  { cat: "agents", catLabel: "子代理與任務", action: "同回合平行派發 N 個子代理", codex: "同一回應呼叫 N 次 spawn_agent", detail: "不需額外背景旗標，一次發出多個 spawn_agent 即可。" },
-  { cat: "agents", catLabel: "子代理與任務", action: "等待子代理結果", codex: "wait_agent", detail: "行為依 Session 暴露 close_agent 或 interrupt_agent 而不同，詳見「代理生命週期」。" },
-  { cat: "agents", catLabel: "子代理與任務", action: "停止子代理（TaskStop）", codex: "close_agent 或 interrupt_agent", detail: "依當前 Session 暴露的工具擇一使用；interrupt 只停當前回合，不會釋放執行緒額度。" },
-  { cat: "agents", catLabel: "子代理與任務", action: "追蹤任務（TaskCreate / TodoWrite）", codex: "update_plan", detail: "使用 Codex 的 update_plan 維護步驟清單。" },
-  { cat: "agents", catLabel: "子代理與任務", action: "向人類詢問單選題（AskUserQuestion）", codex: "request_user_input 或純文字", detail: "僅在支援結構化問題的模式（如互動式 Plan mode）使用 request_user_input；其餘情況（尤其必要決策或核准）請用純文字提問，避免 Codex 在無回應時自行決定。" },
-  { cat: "records", catLabel: "紀錄與儲存", action: "讀取工作區 Session 紀錄", codex: "${CODEX_HOME:-~/.codex}/sessions/YYYY/MM/DD/", detail: "不可用 claude-project-dir.mjs。需透過 state DB 的 threads.rollout_path 依 thread ID 對應（舊檔可能為 .jsonl.zst，用 zstd -dc 讀取），且僅限 payload.cwd 屬於當前工作區或 worktree 的紀錄（Eval 除外）。" },
-  { cat: "records", catLabel: "紀錄與儲存", action: "定位 Autopilot 程式儲存區", codex: "Git 共用目錄下的 pstack/orchestrate/<slug>/", detail: "與 Resume storage 共用同一個 Git common directory，讓 linked worktree 共享目標與決策軌跡；寫入需注意沙盒權限。" },
-  { cat: "drivers", catLabel: "驅動與內建技能", action: "run（驅動 CLI/TUI 驗證修改）", codex: "shell 親自執行並觀察輸出", detail: "透過 shell 實際執行應用程式並確認真實輸出。" },
-  { cat: "drivers", catLabel: "驅動與內建技能", action: "Project UI driver", codex: "現有自動化工具或交由使用者手動檢查", detail: "未實際觀察到產物前不可宣稱完成。" },
-  { cat: "drivers", catLabel: "驅動與內建技能", action: "plugin-dev:skill-development", codex: "平台規範 / writing-skills", detail: "保留 name + description frontmatter 與漸進式揭露結構。" },
-  { cat: "drivers", catLabel: "驅動與內建技能", action: "loop（定期重試，用於 babysit）", codex: "自行依節奏重跑或用排程任務", detail: "Codex 沒有內建 loop 技能，需手動依節奏重執行或使用 Codex scheduled task。" }
+  { cat: "files", catLabel: "檔案與搜尋", action: "讀取檔案（Read）", codex: "shell（cat, head, tail）", detail: "舉例：要看 README 第 1 到 50 行，就是用終端機跑 head -n 50 README.md。" },
+  { cat: "files", catLabel: "檔案與搜尋", action: "新增 / 修改 / 刪除檔案", codex: "apply_patch", detail: "在 Codex 裡改程式碼不是用 Edit/Write 工具，而是統一用 apply_patch 送出差異補丁。" },
+  { cat: "files", catLabel: "檔案與搜尋", action: "執行終端機指令（Bash）", codex: "shell", detail: "跑測試、裝套件、下 git 指令，全部都是透過 shell 工具。" },
+  { cat: "files", catLabel: "檔案與搜尋", action: "搜尋檔案內容或找檔名（Grep / Glob）", codex: "shell（rg, grep, find, ls）", detail: "舉例：想找專案裡哪裡用到 login()，就用 shell 跑 rg \"login\"。" },
+  { cat: "files", catLabel: "檔案與搜尋", action: "抓網頁內容（WebFetch）", codex: "shell 搭配 curl / wget", detail: "直接用終端機的 curl 把網頁或 API 回應抓下來看。" },
+  { cat: "files", catLabel: "檔案與搜尋", action: "上網搜尋（WebSearch）", codex: "web_search", detail: "名稱幾乎一樣，直接用 Codex 內建的 web_search。" },
+  { cat: "drivers", catLabel: "技能與原理", action: "呼叫技能（Skill / /command）", codex: "原生載入技能", detail: "Codex 會直接把技能的說明載入進來，照著上面寫的步驟做就好。" },
+  { cat: "drivers", catLabel: "技能與原理", action: "讀取工程原則（principle-<名稱>）", codex: "shell 直接開檔讀 SKILL.md", detail: "這些原則檔案在 Codex 選單裡被隱藏了。舉例：遇到 principle-laziness，就用 shell 讀 <poteto-mode目錄>/../principle-laziness/SKILL.md。" },
+  { cat: "agents", catLabel: "小幫手與任務", action: "派一個小幫手（Agent / Task）", codex: "spawn_agent", detail: "開啟新子代理的統一指令。派發前先看一眼工具支不支援 model 或 reasoning_effort 欄位。" },
+  { cat: "agents", catLabel: "小幫手與任務", action: "同時派 N 個小幫手平行做", codex: "同一輪呼叫 N 次 spawn_agent", detail: "舉例：想找 3 個角色一起審查，就在同一次回覆連續呼叫 3 次 spawn_agent，它們會自動同時開跑。" },
+  { cat: "agents", catLabel: "小幫手與任務", action: "等小幫手做完回報", codex: "wait_agent", detail: "注意：如果有 close_agent，它會等到做完才回來；如果有 interrupt_agent，任何小幫手傳訊息都會先醒來。" },
+  { cat: "agents", catLabel: "小幫手與任務", action: "叫小幫手停下來（TaskStop）", codex: "close_agent 或 interrupt_agent", detail: "close_agent 是叫他徹底下班（釋放名額）；interrupt_agent 只是喊暫停，人還在位子上。" },
+  { cat: "agents", catLabel: "小幫手與任務", action: "列待辦清單（TodoWrite / TaskCreate）", codex: "update_plan", detail: "用來更新畫面上的步驟進度清單。" },
+  { cat: "agents", catLabel: "小幫手與任務", action: "跳出選擇題問人類（AskUserQuestion）", codex: "request_user_input 或直接用文字問", detail: "只有在互動式 Plan 模式才用 request_user_input；平常問決策或請人類核准時，直接打字問，因為如果表單沒回傳答案，Codex 可能會自己亂決定繼續往下跑。" },
+  { cat: "records", catLabel: "紀錄與存檔", action: "翻看這個專案以前的對話紀錄", codex: "${CODEX_HOME:-~/.codex}/sessions/YYYY/MM/DD/", detail: "不要去讀 ~/.claude/projects/。Codex 的舊對話可能會被壓縮成 .jsonl.zst（用 zstd -dc 解開），且只能看 payload.cwd 屬於目前專案或 worktree 的紀錄，不可偷看別的專案。" },
+  { cat: "records", catLabel: "紀錄與存檔", action: "找 Autopilot 計畫存檔區", codex: ".git 共用目錄下的 pstack/orchestrate/<slug>/", detail: "跟 Resume storage 放在同一個 Git 共用目錄，這樣你開多個 worktree 也能看到同一份目標與決策紀錄。寫入時要注意沙盒權限。" },
+  { cat: "drivers", catLabel: "流程與內建技能", action: "run（實際跑起來看有沒有壞）", codex: "用 shell 親自執行程式並看輸出", detail: "舉例：改完 CLI 工具後，自己跑一次指令確認印出來的東西是對的。" },
+  { cat: "drivers", catLabel: "流程與內建技能", action: "Project UI driver（操作畫面測試）", codex: "用現有自動化工具，或請人類手動點看看", detail: "沒親眼看到畫面或結果前，不能說「已經完成了」。" },
+  { cat: "drivers", catLabel: "流程與內建技能", action: "plugin-dev:skill-development（寫技能教學）", codex: "照 Codex 寫技能規範或 writing-skills", detail: "保持開頭有 name 與 description，詳細內容放後面（漸進式揭露）。" },
+  { cat: "drivers", catLabel: "流程與內建技能", action: "loop（定時重複檢查，用於 babysit）", codex: "自己隔一段時間重跑，或用 Codex 排程", detail: "Codex 沒有內建 loop 技能，需要靠你自己手動重跑或設定排程任務。" }
 ];
 
-// 21 個 Per-skill notes
+// 21 個 Per-skill notes（白話 + 舉例）
 const SKILLS = [
   {
     id: "why",
     cat: "understand",
     catLabel: "理解與推理",
-    title: "追查理由（MCP 與決策）",
-    summary: "從 Codex 暴露給當前 Session 的工具清單列舉 MCP 伺服器，不讀取 .mcp.json 或執行 claude mcp list。",
-    note: "在 Codex 執行 why 時，凡涉及檢查可用 MCP 伺服器，必須以當前工作階段實際暴露給 Codex 的工具清單為準，而不是去讀 Claude 的設定檔。",
-    prompt: "$pstack:why 為什麼付款採非同步事件？從提交紀錄與當前可用工具查明原因",
+    title: "追查理由（查歷史決策與 MCP）",
+    summary: "查「目前有哪些 MCP 工具」時，看 Codex 實際連線的工具清單，不要去讀 .mcp.json。",
+    note: "白話說：Claude 會把 MCP 設定寫在 .mcp.json，但 Codex 不一定用那個檔案。所以執行 why 時，要以當前對話裡 Codex 實際看得到的工具為準，再搭配 git log / PR 紀錄查明當初為什麼這樣設計。",
+    prompt: "$pstack:why 為什麼付款改用非同步事件？請列出有紀錄的理由與未知的部分",
     raw: "List MCP servers from the tools Codex exposes to the session, not from `.mcp.json` or `claude mcp list`."
   },
   {
     id: "interrogate",
     cat: "review",
     catLabel: "審查與對戰",
-    title: "對抗式詰問",
-    summary: "將 subagent_type 與 model 對應到 spawn_agent，並確保對抗面板維持跨模型多樣性。",
-    note: "替換為你設定的 Codex 模型；若當前環境僅有單一模型家族或無 model 欄位，需透過 reasoning_effort 拉開差異並於結論註記。",
-    prompt: "$pstack:interrogate 針對這份 API 設計進行對抗式審查，維持模型多樣性",
+    title: "對抗式詰問（找不同模型來挑毛病）",
+    summary: "把原本的代理設定換成 spawn_agent，並盡量讓參與挑毛病的模型都不一樣。",
+    note: "舉例：你可以同時派 gpt-6.2-astra、gpt-6.2-sol 跟 gpt-6.1-terra 來挑戰同一份設計，利用不同模型的盲點互補來抓出漏洞。",
+    prompt: "$pstack:interrogate 請用多個不同模型來挑戰這份 API 設計的漏洞",
     raw: "The `subagent_type`/`model` dispatch fields map to `spawn_agent`; substitute your configured Codex models and keep the adversary panel model-diverse."
   },
   {
     id: "arena",
     cat: "review",
     catLabel: "審查與對戰",
-    title: "多模型競技場",
-    summary: "平行候選與交叉裁判皆改用 spawn_agent；僅在確認裁判與暫定勝出者屬不同模型家族時執行 Phase C。",
-    note: "若裁判的模型家族未知，或與暫定勝出者屬於同一家族，應回報已跳過跨家族檢查（Phase C），並直接繼續 Phase D 計分。",
-    prompt: "$pstack:arena 針對架構方案啟動多模型候選與交叉審查",
+    title: "多模型競技場（各寫一版再互評）",
+    summary: "多個候選方案跟最後的交叉裁判都改用 spawn_agent；只有「裁判跟暫定第一名是不同模型家族」時才跑 Phase C。",
+    note: "白話說：如果裁判跟第一名其實是同一家同一系列模型（或根本看不出家族），就別硬跑跨家族檢查（Phase C），直接回報「已跳過跨家族檢查」並進入 Phase D 計分。",
+    prompt: "$pstack:arena 針對這個快取架構，開多個模型各自提案並交叉評分",
     raw: "The parallel candidates and the cross-judge map to `spawn_agent`; substitute your configured Codex models for the runners and the cross-judge pool (see Model names above). Run Phase C only when the effective judge and provisional winner are known to be different families. If the judge's family is unknown or repeats the winner's family, report the skipped cross-family check and continue with Phase D scoring."
   },
   {
     id: "architect",
     cat: "review",
     catLabel: "審查與對戰",
-    title: "架構設計",
-    summary: "大型或具爭議的設計會進入 arena 流程，因此同樣適用 spawn_agent 扇出與 Codex 模型替換。",
-    note: "當 architect 觸發 arena 時，請依 arena 的模型面板與 Phase C 規則執行。",
-    prompt: "$pstack:architect 規劃多租戶權限隔離架構",
+    title: "架構設計（遇大事轉進 arena）",
+    summary: "碰到大型或有爭議的架構決策時，它會轉去呼叫 arena，所以一樣適用 spawn_agent 跟模型替換。",
+    note: "舉例：決定「要不要拆微服務」這種大題目時，就會觸發多模型提案互評，規則跟 arena 完全一樣。",
+    prompt: "$pstack:architect 規劃多租戶權限隔離的資料庫架構",
     raw: "A large or contested design goes through the **arena** skill, so its `spawn_agent` fan-out and model substitution apply here too."
   },
   {
@@ -126,9 +126,9 @@ const SKILLS = [
     cat: "review",
     catLabel: "審查與對戰",
     title: "清除多餘註解",
-    summary: "沒有 comment-sicko 子代理類型；改派 spawn_agent 先完整閱讀 comment-sicko.md。",
-    note: "在 spawn_agent 指令中要求子代理先閱讀 poteto-mode/references/agents/comment-sicko.md 全文。",
-    prompt: "$pstack:no-comments 檢查這次 diff 是否有多餘註解",
+    summary: "Codex 沒有內建 comment-sicko 這個角色，請改開 spawn_agent 並叫他先讀該角色的說明檔。",
+    note: "派發小幫手時，第一句告訴他：「請先完整閱讀 poteto-mode/references/agents/comment-sicko.md，再幫我檢查這份 diff 有沒有廢話註解。」",
+    prompt: "$pstack:no-comments 檢查這次修改有沒有多餘或過時的註解",
     raw: "There is no `comment-sicko` subagent type; see Subagent policy above."
   },
   {
@@ -136,39 +136,39 @@ const SKILLS = [
     cat: "review",
     catLabel: "審查與對戰",
     title: "雙重核彈級審查",
-    summary: "沒有 thermo-nuclear 專用子代理類型；改派兩個 spawn_agent 分別閱讀對應審查技能。",
-    note: "兩個 spawn_agent 須各自完整閱讀 thermo-nuclear-review 或 thermo-nuclear-code-quality-review，且僅審查 prompt 中提供的 diff 與檔案內容。",
-    prompt: "$pstack:thermos 對目前變更執行雙重獨立審查",
+    summary: "沒有專用的兩個審查員角色；改成自己開兩個 spawn_agent，分別叫他們讀對應的審查技能。",
+    note: "兩個小幫手各自閱讀 thermo-nuclear-review（抓邏輯錯誤）與 thermo-nuclear-code-quality-review（抓程式碼品質），且只看你貼給他的 diff，避免被對話歷史干擾。",
+    prompt: "$pstack:thermos 對這次的 PR 變更做雙重嚴格審查",
     raw: "There are no thermo-nuclear subagent types; see Subagent policy above."
   },
   {
     id: "how",
     cat: "understand",
     catLabel: "理解與推理",
-    title: "追蹤實作機制",
-    summary: "單一唯讀探索子代理對應為 spawn_agent，並於指令中禁止修改檔案。",
-    note: "探索角色本身不強制唯讀，務必在 prompt 明確指示保持檔案未變更。",
-    prompt: "$pstack:how 追蹤這個 webhook 重試機制的完整執行路徑",
+    title: "追蹤程式怎麼運作的",
+    summary: "這個技能會派一個「只看不改」的小幫手去翻程式碼，在 Codex 一樣用 spawn_agent。",
+    note: "提醒：Codex 的探索角色不會強制鎖住寫入權限，所以派發時一定要在任務說明寫清楚「只准看檔案，絕對不能改任何檔案」。",
+    prompt: "$pstack:how 幫我追蹤這個 webhook 重試機制的完整程式路徑",
     raw: "The one read-only subagent maps to `spawn_agent`."
   },
   {
     id: "teach",
     cat: "understand",
     catLabel: "理解與推理",
-    title: "技術教學拆解",
-    summary: "平行執行 how 與 why 對應為 spawn_agent 扇出；圖片生成改用設定的 Codex 對應工具。",
-    note: "將 how 與 why 的調查任務透過同回合多次 spawn_agent 平行派發。",
-    prompt: "$pstack:teach 解說這個系統的事件驅動流程並附上架構整理",
+    title: "技術教學拆解（同時查 how 與 why）",
+    summary: "同時跑 how（怎麼寫的）跟 why（為什麼這樣寫）就是同時呼叫兩次 spawn_agent；若要生圖則用 Codex 的圖片工具。",
+    note: "舉例：想快速搞懂公司一個陌生模組，teach 會同時派兩個小幫手，一個追程式碼、一個翻 git 歷史，最後合起來講給你聽。",
+    prompt: "$pstack:teach 用白話搭配流程說明這個系統的訂單狀態機",
     raw: "Running `how` and `why` in parallel maps to `spawn_agent` fan-out; image generation uses the configured Codex equivalent."
   },
   {
     id: "figure-it-out",
     cat: "understand",
     catLabel: "理解與推理",
-    title: "自主查明問題",
-    summary: "技能中提到的每一個 Principle 技能，都必須透過 shell 直接讀取對應的葉節點 SKILL.md。",
-    note: "因為 Codex 不會列出 principle 葉節點，不能依賴技能列表搜尋。",
-    prompt: "$pstack:figure-it-out 查明為什麼測試在 CI 偶發逾時",
+    title: "自己查明棘手問題",
+    summary: "裡面點名到的每一個「工程原則（principle）」，都要用 shell 直接開檔案來讀，選單裡找不到。",
+    note: "舉例：如果它提到某個除錯原則，不要去技能列表找，直接用 shell 讀對應的 ../principle-<名稱>/SKILL.md。",
+    prompt: "$pstack:figure-it-out 查明為什麼這支測試在 CI 上偶爾會超時",
     raw: "Read each principle skill it names through the principle-leaf row in Tool actions, since Codex does not list principle leaves."
   },
   {
@@ -176,119 +176,119 @@ const SKILLS = [
     cat: "understand",
     catLabel: "理解與推理",
     title: "TypeScript 最佳實踐",
-    summary: "同樣需透過 Principle 葉節點路徑直接以 shell 讀取相關原則文件。",
-    note: "依 kebab-case 名稱讀取 <poteto-mode-dir>/../principle-<title>/SKILL.md。",
-    prompt: "$pstack:typescript-best-practices 檢視這組型別定義與錯誤處理",
+    summary: "一樣要把裡面提到的每條「工程原則（principle）」，用 shell 直接開檔案來讀。",
+    note: "只要把原則名稱轉成小寫加連字號（kebab-case），就能直接讀 <poteto-mode目錄>/../principle-<名稱>/SKILL.md。",
+    prompt: "$pstack:typescript-best-practices 幫我檢查這組型別定義有沒有更好的寫法",
     raw: "Read each principle skill it names through the principle-leaf row in Tool actions, since Codex does not list principle leaves."
   },
   {
     id: "create-verification-skill",
     cat: "verify",
     catLabel: "驗證技能",
-    title: "建立驗證技能",
-    summary: "產生的驗證技能不要放在 .claude/skills/verify/，應寫入 Codex 的專案技能目錄。",
-    note: "應用程式驅動測試架構（app-driving harness）本身與平台無關，只需調整輸出路徑。",
-    prompt: "$pstack:create-verification-skill 為結帳流程建立端到端驗證技能",
+    title: "建立「自動驗證」技能",
+    summary: "產生出來的驗證技能不要存到 .claude/skills/verify/，要存到 Codex 看得到的專案技能資料夾。",
+    note: "白話說：測試用的腳本寫法完全一樣，只是「存檔資料夾」要換成 Codex 的專案技能目錄（例如 .agents/skills/），Codex 下次才讀得到。",
+    prompt: "$pstack:create-verification-skill 幫結帳流程建立一個可重複執行的驗證技能",
     raw: "The generated skill lands under `.claude/skills/verify/` on Claude Code; write it to Codex's project-skill location instead. The app-driving harness is platform-neutral."
   },
   {
     id: "maintain-verification-skill",
     cat: "verify",
     catLabel: "驗證技能",
-    title: "維護驗證技能",
-    summary: "平行讀取各功能原始碼對應為 spawn_agent 扇出；專案本地技能位於 Codex 技能目錄。",
-    note: "避免去檢查或寫入 .claude/skills/。",
-    prompt: "$pstack:maintain-verification-skill 依最新變更更新驗證步驟",
+    title: "維護「自動驗證」技能",
+    summary: "同時派人讀各功能程式碼改用多次 spawn_agent；要更新的技能檔案在 Codex 的技能目錄，不在 .claude/skills/。",
+    note: "舉例：功能改版後要更新驗證步驟，記得去 .agents/skills/ 找原本寫好的驗證技能來改。",
+    prompt: "$pstack:maintain-verification-skill 根據最新的結帳 API 更新驗證步驟",
     raw: "The parallel per-feature source readers map to `spawn_agent` fan-out; the project-local skill lives under Codex's skills location, not `.claude/skills/`."
   },
   {
     id: "create-formal-verification-skill",
     cat: "verify",
     catLabel: "驗證技能",
-    title: "建立形式驗證技能",
-    summary: "將產生的技能寫入 Codex 專案技能目錄，並以驗證領域命名。",
-    note: "形式驗證器與其執行指令皆為跨平台。",
-    prompt: "$pstack:create-formal-verification-skill 建立狀態機不變量驗證技能",
+    title: "建立「形式驗證」技能",
+    summary: "把產生的技能寫進 Codex 的專案技能資料夾，並以要驗證的區域命名。",
+    note: "形式驗證器（例如 TLA+ 或狀態機檢查）跟執行指令都不分平台，只有存檔位置改到 Codex 目錄。",
+    prompt: "$pstack:create-formal-verification-skill 為餘額扣款邏輯建立形式驗證技能",
     raw: "Write the generated skill to Codex's project-skill location, named for the area it verifies. The verifier and its run command are platform-neutral."
   },
   {
     id: "maintain-formal-verification-skill",
     cat: "verify",
     catLabel: "驗證技能",
-    title: "維護形式驗證技能",
-    summary: "包含形式驗證在內的所有專案技能，皆存放於 Codex 的專案技能位置。",
-    note: "通常位於專案的 .agents/skills/<skill>/。",
-    prompt: "$pstack:maintain-formal-verification-skill 同步更新形式驗證規格",
+    title: "維護「形式驗證」技能",
+    summary: "所有專案自訂技能（包含形式驗證）都放在 Codex 的專案技能資料夾。",
+    note: "通常就是專案底下的 .agents/skills/<技能名稱>/。",
+    prompt: "$pstack:maintain-formal-verification-skill 同步更新狀態機形式驗證規格",
     raw: "Project skills, the formal verification skill among them, live under Codex's project-skill location."
   },
   {
     id: "reflect",
     cat: "memory",
     catLabel: "記憶與反思",
-    title: "反思與更新技能",
-    summary: "不可編輯 plugins/cache 中的安裝檔；經核准後複製到 .agents/skills/<skill>/ 或 ~/.codex/skills/<skill>/。",
-    note: "Claude 的紀錄搜尋器不適用，請直接從當前對話上下文工作。注意僅安裝技能時 ~/.agents/skills/<skill> 可能是指向 checkout 的連結，不可透過它複製或編輯；Codex 會同時列出 pstack:<skill> 與自訂的 <skill> 且不會合併。",
-    prompt: "$pstack:reflect 整理這次除錯學到的規則並更新技能",
+    title: "從這次經驗反思並更新技能",
+    summary: "不能直接去改 plugins/cache 裡裝好的技能！經你同意後，要複製到 .agents/skills/<技能>/ 或 ~/.codex/skills/<技能>/ 再改。",
+    note: "白話說：1. 它原本找 Claude 紀錄的程式不能用，直接根據當下這段對話來反思就好。2. 如果 ~/.agents/skills/<技能> 是軟連結（僅裝技能的模式），不能透過它複製或修改。3. 複製出來改完後，Codex 選單會同時出現原本的 pstack:<技能> 跟你的 <技能>，不會自動合併。",
+    prompt: "$pstack:reflect 把我們剛才踩到的坑整理起來，寫進技能規則裡",
     raw: "The transcript finder reads Claude Code's layout under `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/`, so work from the conversation in your context, as the skill allows when the finder finds nothing. For a pstack skill, never edit the installed plugin under `${CODEX_HOME:-~/.codex}/plugins/cache/`. Codex does not discover `.claude/skills/` or Claude Code's personal skills folder, so before approval show the destination in Codex's skill folders, and after approval copy the skill folder there: the repository's `.agents/skills/<skill>/` for a project copy, or `${CODEX_HOME:-~/.codex}/skills/<skill>/` for a personal one. In a skills-only install `~/.agents/skills/<skill>` is a link into a pstack checkout, so do not copy to or edit through it. Edit a project or personal skill where it already lives. Codex lists the plugin's copy as `pstack:<skill>` and the edited copy as `<skill>`, both enabled, and does not merge them."
   },
   {
     id: "recall",
     cat: "memory",
     catLabel: "記憶與反思",
-    title: "回溯工作區記憶",
-    summary: "搜尋當前工作區的 Codex rollout；對話訊息位於 payload.type 為 message 的 response_item 中。",
-    note: "不可讀取 ~/.claude/projects/。在 rollout 中，發話者位於 payload.role，請跳過屬於注入指令的 developer 紀錄。",
-    prompt: "$pstack:recall 查找上週我們對快取失效策略的討論",
+    title: "回想這個專案以前聊過什麼",
+    summary: "去讀這個專案的 Codex rollout 紀錄（~/.codex/sessions）；聊天內容在 payload.type 為 message 的紀錄裡。",
+    note: "絕對不要去翻 ~/.claude/projects/。讀 Codex 的 .jsonl 紀錄時，發話者在 payload.role（例如 user / assistant），記得跳過 developer 紀錄（那是系統塞進去的指令，不是你們的對話）。",
+    prompt: "$pstack:recall 幫我找上週我們討論過快取失效策略的那段對話",
     raw: "Search this workspace's Codex rollouts (see Tool actions). Do not list or read `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/`. It holds Claude Code transcripts, not this session's history. In a rollout, chat messages are the `response_item` records whose `payload.type` is `message`, with the speaker in `payload.role`. Skip `developer` records, which are injected instructions."
   },
   {
     id: "show-me-your-work",
     cat: "memory",
     catLabel: "記憶與反思",
-    title: "工作過程審計",
-    summary: "使用 CODEX_THREAD_ID 與狀態索引比對當前回合的 Codex rollout；無法確定時回報無法審計。",
-    note: "revert 之後單靠檔名後綴無法選出當前檔案。若當前路徑不可用或有歧義，必須直接回報無法執行審計，不可猜測 rollout。",
-    prompt: "$pstack:show-me-your-work 稽核本回合是否確實執行過測試",
+    title: "檢查 AI 有沒有偷懶沒跑測試",
+    summary: "用 CODEX_THREAD_ID 跟狀態資料庫，精準對到「這一輪」的 Codex 紀錄來檢查；找不到或有重複就老實說無法檢查。",
+    note: "白話說：如果你之前用過 revert 退回對話，資料夾裡會有好幾個檔名很像的紀錄檔，不能只看檔名就隨便挑一個。萬一對不到確切檔案，直接回報「無法稽核」，絕不亂猜。",
+    prompt: "$pstack:show-me-your-work 稽核這回合 AI 說測試通過是真的有跑還是用猜的",
     raw: "Check the log against this run's current Codex rollout, using `CODEX_THREAD_ID` and the state index as described in Tool actions. A filename suffix alone cannot select the current file after revert. If the current path is unavailable or ambiguous, report that the audit could not run instead of guessing a rollout. Do not read Claude Code's projects directory."
   },
   {
     id: "automate-me",
     cat: "memory",
     catLabel: "記憶與反思",
-    title: "從歷史提煉自動化",
-    summary: "使用限縮於工作區的 Codex 紀錄規則定位歷史，且只將符合條件的紀錄交給探勘代理。",
-    note: "技能撰寫規範依工具表對應為平台指引或 writing-skills。",
-    prompt: "$pstack:automate-me 從近期工作區對話找出可重複自動化的流程",
+    title: "從歷史對話找出重複工作做成自動化",
+    summary: "一樣要用 Codex 的專案範圍規則去撈歷史對話，而且只能把符合這個專案的紀錄交給分析小幫手。",
+    note: "最後產出新技能時，寫法比照 Codex 技能規範（保留 name/description 與漸進式結構）。",
+    prompt: "$pstack:automate-me 從這個專案過去的對話裡，找出我常重複做的事並做成技能",
     raw: "Locate Codex history using the workspace-scoped transcript row above. Give mining delegates only the matched transcripts. `plugin-dev:skill-development` resolves through the skills table above."
   },
   {
     id: "setup-pstack",
     cat: "ops",
     catLabel: "設定與團隊",
-    title: "初始化 pstack 設定",
-    summary: "依 runtimes.md 的 Codex 設定表路徑載入，將模型 slug 設為你的 Codex 模型。",
-    note: "角色欄位與 Claude 版完全相同，只需替換模型名稱。",
-    prompt: "$pstack:setup-pstack 設定我的 Codex 模型與偏好",
+    title: "初始化 pstack 模型與偏好設定",
+    summary: "去 runtimes.md 看 Codex 設定表放哪裡，然後把裡面的模型名稱全換成你的 Codex 模型。",
+    note: "角色分類跟 Claude 版一模一樣，你只要把模型代號換掉就好。",
+    prompt: "$pstack:setup-pstack 幫我設定 Codex 要用的模型清單",
     raw: "The skill's [Other runtimes](../../setup-pstack/references/runtimes.md) table names the Codex sheet path and how it loads; the slugs are your Codex models (see Model names above). The role rows are identical."
   },
   {
     id: "swarm",
     cat: "ops",
     catLabel: "設定與團隊",
-    title: "多代理平行協作",
-    summary: "每位工作者都是指定 Codex 模型的 spawn_agent 呼叫，且每位寫入者都必須有獨立 worktree 或專屬輸出目錄。",
-    note: "spawn_agent 預設即並行執行；回收前務必確認代理回合已終止。",
-    prompt: "$pstack:swarm 將三個模組的重構任務平行分派給獨立 worktree",
+    title: "多代理大軍同時開工",
+    summary: "每個隊員就是一次 spawn_agent 呼叫（本來就會同時跑）；凡是要改程式的隊員，都要給他獨立的 worktree 或專屬資料夾。",
+    note: "舉例：派 3 個隊員同時重構 3 個模組，要開 3 個 worktree 資料夾，且在收尾合併前確認每位隊員都已經停手。",
+    prompt: "$pstack:swarm 派三個小幫手各自在獨立 worktree 平行重構三個模組",
     raw: "Each worker is a `spawn_agent` call on your configured Codex model, and those calls already run concurrently; give each writing worker its own worktree or output directory (see Subagent policy above)."
   },
   {
     id: "babysit",
     cat: "ops",
     catLabel: "設定與團隊",
-    title: "持續盯梢與輪詢",
-    summary: "loop 與 AskUserQuestion 皆透過上方工具動作表解析。",
-    note: "Codex 無 loop 技能時改以手動節奏重跑或排程任務；提問則視模式使用 request_user_input 或純文字。",
-    prompt: "$pstack:babysit 持續追蹤這筆 PR 的 CI 狀態直到合併就緒",
+    title: "持續盯梢 PR 或進度",
+    summary: "裡面用到的 loop（定時重跑）跟 AskUserQuestion（問人）直接照上方工具對照表處理。",
+    note: "Codex 沒有 loop 技能，所以就是隔幾分鐘手動重執行一次，或設定 Codex 的排程任務。",
+    prompt: "$pstack:babysit 幫我盯這筆 PR 的 CI 狀態直到可以合併",
     raw: "`loop` and `AskUserQuestion` resolve through the tables above."
   }
 ];

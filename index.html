@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pstack × Codex — 工具對照與實戰指南</title>
-  <meta name="description" content="將 pstack-claude v0.9.176 官方 codex-tools.md 整理為繁體中文工程師實戰指南：工具動作對照、子代理生命週期、各技能特例、模型配置與沙盒權限設定。" />
+  <title>pstack × Codex — 白話工具對照與實戰指南</title>
+  <meta name="description" content="給 Codex 使用者的 pstack 繁體中文白話指南：用生活化比喻與實際舉例，說明工具對照、開子代理分工、21 個技能特例、模型替換與沙盒權限設定。" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -15,23 +15,23 @@
         <span class="brand-name">pstack</span>
         <span class="version">0.9.176</span>
       </a>
-      <div class="side-label">CODEX FIELD GUIDE</div>
+      <div class="side-label">CODEX 白話實戰手冊</div>
 
       <nav aria-label="章節導覽">
         <a href="#intro" class="active"><span class="nav-num">01</span>從這裡開始</a>
-        <a href="#choose"><span class="nav-num">02</span>情境速查</a>
-        <a href="#tools"><span class="nav-num">03</span>工具動作對照<span class="nav-count">20</span></a>
-        <a href="#agents"><span class="nav-num">04</span>代理生命週期</a>
-        <a href="#skills"><span class="nav-num">05</span>各技能特例<span class="nav-count">21</span></a>
-        <a href="#setup"><span class="nav-num">06</span>模型與 Hook 設定</a>
-        <a href="#sandbox"><span class="nav-num">07</span>沙盒與隨附腳本</a>
-        <a href="#source"><span class="nav-num">08</span>完整原始文件</a>
+        <a href="#choose"><span class="nav-num">02</span>遇到狀況怎麼辦</a>
+        <a href="#tools"><span class="nav-num">03</span>工具名稱對照<span class="nav-count">20</span></a>
+        <a href="#agents"><span class="nav-num">04</span>開小幫手（子代理）</a>
+        <a href="#skills"><span class="nav-num">05</span>21 個技能要注意的事<span class="nav-count">21</span></a>
+        <a href="#setup"><span class="nav-num">06</span>模型與設定檔</a>
+        <a href="#sandbox"><span class="nav-num">07</span>沙盒擋住怎麼解</a>
+        <a href="#source"><span class="nav-num">08</span>完整英文原文</a>
       </nav>
     </div>
 
     <div class="side-bottom">
       <p class="side-note">
-        專為 Codex 使用者整理的繁體中文手冊<br />
+        專為 Codex 使用者整理的繁體中文白話手冊<br />
         依據 <code>pstack-claude v0.9.176</code>
       </p>
       <button id="theme" type="button" class="theme-btn">切換深色閱讀</button>
@@ -40,7 +40,7 @@
 
   <main>
     <header>
-      <div class="header-left">Codex 專用 / 工具對照 / 實戰邊界</div>
+      <div class="header-left">Codex 專用 / 白話對照 / 附實際舉例</div>
       <a class="header-link" href="https://github.com/michael-denyer/pstack-claude/blob/v0.9.176/plugins/pstack/skills/poteto-mode/references/codex-tools.md" target="_blank" rel="noopener noreferrer">
         原始 codex-tools.md ↗
       </a>
@@ -49,38 +49,38 @@
     <!-- Hero -->
     <section id="intro" class="hero">
       <div class="eyebrow">CODEX TOOL MAPPING FOR PSTACK</div>
-      <h1>在 Codex 上跑 pstack，<span>每個工具都對得上。</span></h1>
+      <h1>在 Codex 上用 pstack，<span>看懂每個工具怎麼對應。</span></h1>
       <p class="lead">
-        pstack 的技能文件是以 Claude Code 的工具語彙（<code>Skill</code>、<code>Agent</code>、<code>AskUserQuestion</code>、Claude 模型名稱）撰寫的。在 Codex 上，技能檔案完全相同，差別只在於工具名稱、執行路徑、子代理生命週期與沙盒權限的解析方式。
+        pstack 這套工作方法原本是寫給 <strong>Claude Code</strong> 看的，裡面常提到 <code>Agent</code>、<code>AskUserQuestion</code> 或 Claude 型號名稱。你在 <strong>Codex</strong> 上用的是同一份技能檔，只要學會把這些「Claude 用語」翻譯成 Codex 看得懂的工具跟路徑，就能順暢使用。
       </p>
 
       <div class="hero-actions">
-        <a class="btn-primary" href="#choose">依情境快速查找 ↗</a>
-        <a class="btn-secondary" href="#skills">探索 21 個技能特例 ↓</a>
+        <a class="btn-primary" href="#choose">先選你現在遇到的狀況 ↗</a>
+        <a class="btn-secondary" href="#skills">直接看 21 個技能特例 ↓</a>
       </div>
 
       <div class="hero-bottom">
-        <span>16 項工具動作</span>
+        <span>16 項常用工具對照</span>
         <span>·</span>
-        <span>4 項驅動與內建技能</span>
+        <span>4 項內建流程對應</span>
         <span>·</span>
-        <span>21 個技能特例</span>
+        <span>21 個技能實戰舉例</span>
         <span>·</span>
-        <span>沙盒權限設定</span>
+        <span>沙盒權限解法</span>
         <span>·</span>
-        <span>繁體中文對照</span>
+        <span>白話繁體中文</span>
       </div>
 
       <div class="version-notes">
         <div class="vn-head">
-          <span class="eyebrow">CORE DIFFERENCES / V0.9.176</span>
-          <strong>改用 Codex 執行 pstack 時，先掌握這四件事</strong>
+          <span class="eyebrow">QUICK START / 先看這四件事就夠</span>
+          <strong>用 Codex 跑 pstack 時，最常卡住的四個地方</strong>
         </div>
         <ul>
-          <li><strong>讀寫與搜尋統一走原生工具</strong>：讀檔與搜尋改用 <code>shell</code>（<code>cat</code>、<code>rg</code>、<code>find</code>），檔案修改改用 <code>apply_patch</code>，任務追蹤對應 <code>update_plan</code>。</li>
-          <li><strong>子代理以 <code>spawn_agent</code> 平行派發</strong>：沒有 <code>poteto-agent</code> 或 <code>isolation: "worktree"</code>；每個寫入代理必須手動建立獨立的 Git worktree，且結束後要視介面呼叫 <code>close_agent</code> 或 <code>interrupt_agent</code>。</li>
-          <li><strong>Principle 葉節點不在技能清單中</strong>：<code>agents/openai.yaml</code> 會隱藏原理檔案，需要時直接用 <code>shell</code> 讀取 <code>&lt;poteto-mode-dir&gt;/../principle-&lt;title&gt;/SKILL.md</code>。</li>
-          <li><strong>Linked worktree 寫入常見目錄會觸發 <code>EPERM</code></strong>：在 <code>workspace-write</code> 沙盒下，寫入 <code>.git</code> 共用目錄的檢查點需要申請提權，或在 <code>~/.codex/config.toml</code> 設定 <code>[permissions.pstack]</code>。</li>
+          <li><strong>讀檔、改檔、搜尋的名字不同</strong>：技能寫「讀檔」或「搜尋」時，在 Codex 就是用終端機 <code>shell</code>（例如 <code>cat</code>、<code>rg</code>）；改檔案則是 <code>apply_patch</code>；列待辦清單是 <code>update_plan</code>。</li>
+          <li><strong>開小幫手（子代理）改用 <code>spawn_agent</code></strong>：Codex 沒有 Claude 的「自動開獨立資料夾（worktree）」按鈕。如果要請兩個小幫手同時改程式，你必須先手動用 <code>git worktree add</code> 幫他們各建一個資料夾，才不會互相蓋掉程式碼。</li>
+          <li><strong>有些「工程原則」在選單裡看不到</strong>：Codex 預設把 <code>principle-*</code> 檔案藏起來了。舉例來說，當技能叫你參考「懶惰原則（laziness）」時，選單點不到，要直接叫 Codex 用 <code>shell</code> 去讀那個檔案。</li>
+          <li><strong>存進度遇到 <code>EPERM</code>（權限被拒）是正常的</strong>：Codex 的沙盒預設會鎖住 <code>.git</code> 資料夾不讓改。要存 pstack 進度時，記得按允許提權，或在 <code>~/.codex/config.toml</code> 加一行白名單。</li>
         </ul>
       </div>
     </section>
@@ -89,38 +89,38 @@
     <section id="choose">
       <div class="eyebrow">01 / START WITH YOUR TASK</div>
       <h2>今天，你在 Codex 遇到什麼狀況？</h2>
-      <p class="section-desc">點選目前最接近的場景，立即取得對應的工具切換方式與相關章節連結。</p>
+      <p class="section-desc">不用從頭背完整份文件。點選你現在最接近的狀況，下面會直接告訴你白話解法與舉例。</p>
 
       <div class="scenario-grid" id="scenario-grid">
         <button type="button" class="scenario selected" data-scenario="subagent">
-          <span class="sc-tag">子代理派發</span>
-          <strong>要派發多個代理或平行審查</strong>
-          <span>取代 Claude 的 <code>Agent</code>、<code>TaskStop</code> 與 <code>isolation: "worktree"</code></span>
+          <span class="sc-tag">多人分工</span>
+          <strong>想開幾個小幫手同時改扣或審查</strong>
+          <span>取代 Claude 的 <code>Agent</code>、<code>TaskStop</code> 和自動 worktree</span>
         </button>
         <button type="button" class="scenario" data-scenario="principle">
-          <span class="sc-tag">技能與原理</span>
-          <strong>找不到 <code>principle-*</code> 或內部技能</strong>
-          <span>Codex 技能清單沒顯示，或遇到 <code>loop</code>、<code>run</code> 參照</span>
+          <span class="sc-tag">找不到檔案</span>
+          <strong>技能提到的原則或工具選單裡沒有</strong>
+          <span>找不到 <code>principle-*</code>，或看到 <code>loop</code>、<code>run</code> 不知怎麼辦</span>
         </button>
         <button type="button" class="scenario" data-scenario="session">
-          <span class="sc-tag">紀錄與審計</span>
-          <strong>要讀取對話紀錄或追查歷史決策</strong>
-          <span>找不到 <code>~/.claude/projects/</code>，需要 Codex rollout 路徑</span>
+          <span class="sc-tag">翻舊紀錄</span>
+          <strong>要查以前跟 AI 的對話或做過程審計</strong>
+          <span>找不到 <code>~/.claude/projects/</code>，不知道 Codex 紀錄放哪</span>
         </button>
         <button type="button" class="scenario" data-scenario="model">
-          <span class="sc-tag">模型與 Effort</span>
-          <strong>要替換模型或解析 <code>reasoning_effort</code></strong>
-          <span>處理多模型面板、<code>codex-session-effort.mjs</code> 與設定</span>
+          <span class="sc-tag">換模型 / 思考深度</span>
+          <strong>想換成 Codex 模型或調整思考深度</strong>
+          <span>替換 Claude 模型名稱、設定多模型對戰與 effort</span>
         </button>
         <button type="button" class="scenario" data-scenario="sandbox">
-          <span class="sc-tag">沙盒權限</span>
-          <strong>執行 <code>resume.mjs</code> 時遇到 <code>EPERM</code></strong>
-          <span>Linked worktree 寫入 Git 共用目錄被沙盒擋下</span>
+          <span class="sc-tag">權限被擋</span>
+          <strong>跑 <code>resume.mjs</code> 存進度時跳出 <code>EPERM</code></strong>
+          <span>寫入 <code>.git/pstack</code> 被沙盒擋下來怎麼辦</span>
         </button>
         <button type="button" class="scenario" data-scenario="skill">
           <span class="sc-tag">特定技能</span>
-          <strong>使用 <code>why</code>、<code>reflect</code>、<code>arena</code> 等技能</strong>
-          <span>確認該技能在 Codex 上的額外路徑或規則差異</span>
+          <strong>用 <code>why</code>、<code>reflect</code>、<code>arena</code> 時卡住</strong>
+          <span>這幾個技能在 Codex 有特別的規則或存檔位置</span>
         </button>
       </div>
 
@@ -130,14 +130,14 @@
     <!-- 02 Tool Actions & Drivers -->
     <section id="tools">
       <div class="eyebrow">02 / TOOL &amp; DRIVER MAPPING</div>
-      <h2>工具動作與內建技能對照</h2>
+      <h2>工具名稱對照表（Claude 說法 → Codex 做法）</h2>
       <p class="section-desc">
-        當 pstack 技能提到 Claude Code 的工具或驅動名稱時，請依下表轉換為 Codex 的對應工具。
+        當 pstack 的指示提到某個 Claude 工具時，對照下表就知道在 Codex 該用什麼。你可以直接輸入關鍵字搜尋。
       </p>
 
       <div class="toolbar">
         <div class="search">
-          <input type="search" id="tool-search" placeholder="搜尋動作、Claude 工具名稱或 Codex 工具（例如：spawn_agent、rollout、update_plan）" aria-label="搜尋工具動作對照" />
+          <input type="search" id="tool-search" placeholder="輸入關鍵字搜尋（例如：讀檔、小幫手、對話紀錄、AskUserQuestion）" aria-label="搜尋工具動作對照" />
         </div>
         <div class="count" id="tool-count">顯示 20 / 20 項對照</div>
       </div>
@@ -145,96 +145,96 @@
       <div class="filters" id="tool-filters">
         <button type="button" class="filter-pill active" data-cat="all">全部</button>
         <button type="button" class="filter-pill" data-cat="files">檔案與搜尋</button>
-        <button type="button" class="filter-pill" data-cat="agents">子代理與任務</button>
-        <button type="button" class="filter-pill" data-cat="records">紀錄與儲存</button>
-        <button type="button" class="filter-pill" data-cat="drivers">驅動與內建技能</button>
+        <button type="button" class="filter-pill" data-cat="agents">小幫手與任務</button>
+        <button type="button" class="filter-pill" data-cat="records">紀錄與存檔</button>
+        <button type="button" class="filter-pill" data-cat="drivers">流程與內建技能</button>
       </div>
 
       <div class="rows" id="tool-rows"></div>
 
       <div class="note">
-        <strong>停用子代理時的降級規則：</strong>目前版本的 Codex 預設啟用子代理（由 <code>agents.enabled</code> 控制）。若當前階段無法派發子代理，展開型技能（<code>interrogate</code>、<code>why</code>、<code>how</code>、<code>arena</code>、<code>reflect</code>）會降級為有明確標記的循序執行；但<strong>要求獨立審查的流程不會降級</strong>，會依 <code>poteto-mode</code> 的規定保持阻斷（Blocked）。
+        <strong>如果不能開小幫手怎麼辦？</strong>目前新版 Codex 預設都可以開子代理（由 <code>agents.enabled</code> 控制）。萬一你的環境剛好不能開，像 <code>interrogate</code>、<code>why</code>、<code>how</code>、<code>arena</code>、<code>reflect</code> 這類技能會自動退一步，改成「按順序一步一步自己做」。但如果是<strong>規定一定要獨立第三方審查</strong>的關卡，就不會降級，會直接停下來提醒你目前無法驗證。
       </div>
     </section>
 
     <!-- 03 Agent Lifecycle & Subagent Policy -->
     <section id="agents">
       <div class="eyebrow">03 / SUBAGENT LIFECYCLE &amp; POLICY</div>
-      <h2>子代理生命週期與派發規則</h2>
+      <h2>怎麼開小幫手（子代理）才不會出包？</h2>
       <p class="section-desc">
-        Codex 同時存在兩套代理控制工具，<code>wait_agent</code> 的行為會依工具組不同而改變。派發前務必先檢查當前階段暴露的工具 Schema。
+        Codex 裡有兩種管理小幫手的工具組，等結果（<code>wait_agent</code>）的行為差很多。開工前先瞄一眼目前工具列表有哪些，才不會傻等或覆蓋別人的檔案。
       </p>
 
       <div class="layers">
         <div class="layer">
-          <div class="layer-num">MODE A</div>
-          <h3>搭配 <code>close_agent</code></h3>
-          <p><code>wait_agent</code> 會等到指定代理進入最終狀態才返回。取得結果或完成通知後，不需要該代理時呼叫 <code>close_agent</code>；注意其回應只代表「已送出關閉請求」，不代表代理已完全停止。</p>
+          <div class="layer-num">情況 A：有 close_agent</div>
+          <h3>做完就叫他「下班」</h3>
+          <p><code>wait_agent</code> 會乖乖等到小幫手徹底做完才回報給你。用完之後呼叫 <code>close_agent</code> 關閉他。<strong>注意</strong>：按下關閉不代表他瞬間停手，要等系統通知或狀態確認他真的結束了。</p>
         </div>
         <div class="layer">
-          <div class="layer-num">MODE B</div>
-          <h3>搭配 <code>interrupt_agent</code></h3>
-          <p><code>wait_agent</code> 只要收到任何代理的信箱活動就會返回，且不附帶內容。必須讀取目標代理送來的訊息或最終通知；其他代理的訊息、逾時或使用者介入都會讓結果維持待處理。可用 <code>list_agents</code> 確認最後已知狀態。</p>
+          <div class="layer-num">情況 B：有 interrupt_agent</div>
+          <h3>喊「先暫停」，人還在位子上</h3>
+          <p>這模式下只要「任何」小幫手傳訊息來，<code>wait_agent</code> 就會先醒來，而且不會直接把內容帶給你，要自己去讀訊息。<code>interrupt_agent</code> 只是叫他停下手邊這輪動作，之後還可以繼續派新任務給他。</p>
         </div>
         <div class="layer">
-          <div class="layer-num">WORKTREE</div>
-          <h3>手動隔離寫入目錄</h3>
-          <p>Codex 的 <code>spawn_agent</code> 沒有 <code>isolation: "worktree"</code> 參數。每個負責寫入的代理都必須先用 <code>git worktree add -b &lt;branch&gt; &lt;path&gt; &lt;base-sha&gt;</code> 建立獨立工作樹，驗證 HEAD 後將絕對路徑寫進任務簡報。</p>
+          <div class="layer-num">資料夾要分開</div>
+          <h3>每人一個獨立 Worktree</h3>
+          <p>舉例：如果小幫手 A 改登入、B 改結帳，兩個人都在同一個資料夾，就算開不同分支，檔案還是會互相蓋掉！必須先用 <code>git worktree add</code> 幫每人建獨立資料夾，再把完整路徑寫在任務說明裡。</p>
         </div>
         <div class="layer">
-          <div class="layer-num">CAPACITY</div>
-          <h3>執行緒上限錯誤處理</h3>
-          <p>若 <code>spawn_agent</code> 回傳執行緒上限錯誤，這是容量問題而非模型問題，換模型沒有用。應立即停止派發並先用 <code>close_agent</code> 關閉已完成的代理（已完成但未關閉的代理仍佔額度）；若無 <code>close_agent</code> 則不可假設額度已釋放。</p>
+          <div class="layer-num">名額滿了怎麼辦</div>
+          <h3>換模型沒用，要先關舊的</h3>
+          <p>如果 <code>spawn_agent</code> 跳出「執行緒上限已滿（thread-limit）」，代表同時開啟的小幫手數量到頂了，換比較便宜或貴的模型都不會解決。請先用 <code>close_agent</code> 把已經做完的小幫手關掉，釋出名額再繼續開。</p>
         </div>
       </div>
 
-      <div class="pipeline" aria-label="派發子代理標準檢查順序">
-        <span class="pipe-step">1. 檢查 Schema（<code>model</code> / <code>reasoning_effort</code> / 角色欄位）</span>
+      <div class="pipeline" aria-label="派發小幫手標準流程">
+        <span class="pipe-step">1. 看一眼工具支援哪些欄位（<code>model</code> / <code>reasoning_effort</code>）</span>
         <span class="pipe-arrow">→</span>
-        <span class="pipe-step">2. 解析 Effort（執行 <code>codex-session-effort.mjs</code>）</span>
+        <span class="pipe-step">2. 跑腳本查當前回合的思考深度（Effort）</span>
         <span class="pipe-arrow">→</span>
-        <span class="pipe-step">3. 準備獨立 Worktree 與檔案指標</span>
+        <span class="pipe-step">3. 要改程式就先建獨立 Worktree 資料夾</span>
         <span class="pipe-arrow">→</span>
-        <span class="pipe-step">4. 呼叫 <code>spawn_agent</code>（預設即並行）</span>
+        <span class="pipe-step">4. 呼叫 <code>spawn_agent</code>（本來就會同時跑）</span>
         <span class="pipe-arrow">→</span>
-        <span class="pipe-step">5. 確認回合結束後再回收 Worktree</span>
+        <span class="pipe-step">5. 確認做完、檢查完 diff 再回收資料夾</span>
       </div>
 
       <div class="two-col">
         <div class="card">
-          <h3>角色與隔離參數對照</h3>
+          <h3>角色與審查設定怎麼填？</h3>
           <ul class="clean-list">
-            <li><strong>沒有 <code>poteto-agent</code></strong>：在 <code>spawn_agent</code> 指令中要求代理先完整閱讀 <code>poteto-mode</code> 技能。</li>
-            <li><strong>角色映射</strong>：Schema 有角色欄位時，將 Claude 的 <code>general-purpose</code> 對應為 <code>agent_type: "default"</code>，探索任務可用 <code>explorer</code>。若無角色欄位或使用 <code>fork_context: true</code> 繼承完整歷史，則省略角色欄位。</li>
-            <li><strong>唯讀與盲測</strong>：探索代理必須明確指示不可改動檔案（角色本身不強制唯讀）。盲測候選或審查者使用 <code>fork_context: false</code> 或 <code>fork_turns: "none"</code>。</li>
-            <li><strong>特定審查代理</strong>：<code>no-comments</code> 改派 <code>spawn_agent</code> 讀 <code>poteto-mode/references/agents/comment-sicko.md</code>；<code>thermos</code> 改派兩個 <code>spawn_agent</code> 分別讀 <code>thermo-nuclear-review</code> 與 <code>thermo-nuclear-code-quality-review</code>，僅審查 prompt 中的 diff 與檔案內容。</li>
+            <li><strong>沒有 <code>poteto-agent</code> 這個角色</strong>：直接在派發任務的開頭寫一句「請先完整閱讀 <code>poteto-mode</code> 技能」，就能讓小幫手照 pstack 的規矩工作。</li>
+            <li><strong>角色欄位對應</strong>：如果工具有角色欄位，一般任務填 <code>agent_type: "default"</code>，純找資料可用 <code>explorer</code>。但如果是複製完整對話（<code>fork_context: true</code>），就會直接沿用主人的角色，不要再填角色欄位。</li>
+            <li><strong>盲測審查要遮住歷史</strong>：請審查者看程式碼時，如果不希望他受前面對話影響，記得設 <code>fork_context: false</code> 或 <code>fork_turns: "none"</code>，讓他只看你給的簡報。</li>
+            <li><strong>特別的審查員怎麼叫</strong>：像 <code>no-comments</code> 技能會找的 <code>comment-sicko</code>，或 <code>thermos</code> 的雙重審查員，Codex 沒有內建這些名字。直接開 <code>spawn_agent</code>，叫他先去讀對應的說明檔或技能檔，再審查你給的 diff 就好。</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Effort 解析與安全交接</h3>
+          <h3>思考深度（Effort）不要用猜的</h3>
           <ul class="clean-list">
-            <li><strong>取得當前回合 Effort</strong>：派發前執行 <code>node &lt;poteto-mode-dir&gt;/scripts/codex-session-effort.mjs</code>，依 <code>CODEX_THREAD_ID</code> 從 <code>$CODEX_HOME/state_*.sqlite</code> 的 <code>threads.rollout_path</code> 或單一 <code>-&lt;thread-id&gt;.jsonl</code> 讀取。</li>
-            <li><strong>每回合重跑</strong>：使用者可能在 UI 切換 effort，不可沿用上一回合的值；也不可從模型或 config 預設值猜測。無法辨識時應先詢問明確的預設等級，不可省略 <code>reasoning_effort</code>。</li>
-            <li><strong>無欄位時的處理</strong>：若 Schema 未暴露 <code>reasoning_effort</code>，跳過解析並說明未指定等級；若無 <code>model</code>，說明無法切換獨立模型。</li>
-            <li><strong>替換寫入者前先確認狀態</strong>：必須透過最終狀態、完成通知或 <code>list_agents</code> 確認其回合已結束，才可接手或重用 worktree。</li>
+            <li><strong>用小工具查目前的 Effort</strong>：每次開小幫手前，跑一次 <code>node &lt;poteto-mode-dir&gt;/scripts/codex-session-effort.mjs</code>，它會從目前對話紀錄自動抓出你現在設定的思考深度。</li>
+            <li><strong>每回合都要重查</strong>：因為使用者隨時可能在介面上把思考深度調高或調低，不能拿上一輪的數字來用，也不能用模型名稱或設定檔去猜。</li>
+            <li><strong>查不到就問使用者</strong>：如果環境沒提供對話紀錄導致腳本查不到，就直接問使用者要開多少 effort，不要留空硬派。</li>
+            <li><strong>安全交接</strong>：想把某個小幫手的資料夾給下一個人接手前，一定要先透過最終狀態或 <code>list_agents</code> 確認上一位真的停手了，才不會兩個人同時改同一份檔案。</li>
           </ul>
         </div>
       </div>
 
       <div class="case">
         <div class="case-left">
-          <div class="eyebrow">WORKED EXAMPLE</div>
-          <h3>派發平行寫入代理與跨回合交接</h3>
+          <div class="eyebrow">WORKED EXAMPLE / 實際舉例</div>
+          <h3>同時派兩位小幫手改不同功能，怎麼做才安全？</h3>
           <p>
-            在 Codex 上同時修改兩個獨立模組時，不能只開不同分支，因為同一個 checkout 仍共用工作目錄與 Git index。必須為每個寫入代理建立實體隔離的 worktree。
+            假設你要同時修「登入頁 bug」和「結帳頁 bug」，如果兩個小幫手都在同一個資料夾裡改檔，一定會互相干擾。正確做法是幫他們各開一個獨立資料夾（Worktree）。
           </p>
         </div>
         <div class="case-right">
           <ol>
-            <li><strong>建立獨立工作樹</strong>：執行 <code>git worktree add -b feat/auth-fix ../wt-auth &lt;base-sha&gt;</code> 並確認其 <code>HEAD</code> 正確。</li>
-            <li><strong>寫入簡報與指標</strong>：在 <code>spawn_agent</code> 的 prompt 放入該 worktree 絕對路徑與相關檔案指標，不內嵌大量原始碼；<code>spawn_agent</code> 本身即與當前回合並行，不需 <code>run_in_background</code>。</li>
-            <li><strong>等待並驗證結果</strong>：依工具組使用 <code>wait_agent</code> 讀取回傳訊息，並親自檢視該 worktree 的 <code>git diff</code>。</li>
-            <li><strong>確認停止再清理</strong>：確認代理回合已終止（透過最終狀態或 <code>list_agents</code>）後，才回收或合併該 worktree，並呼叫 <code>close_agent</code> 釋放執行緒額度。</li>
+            <li><strong>幫小幫手建專屬資料夾</strong>：在終端機執行 <code>git worktree add -b fix/login ../wt-login HEAD</code>（另一個開 <code>../wt-checkout</code>），確認裡面的程式碼版本正確。</li>
+            <li><strong>把路徑寫進任務說明</strong>：呼叫兩次 <code>spawn_agent</code>（Codex 本來就會同時執行，不用找背景參數），告訴第一位「你的工作目錄在 <code>../wt-login</code>，請只改這幾個檔案…」。</li>
+            <li><strong>等結果並親自檢查</strong>：用 <code>wait_agent</code> 收回成果後，自己進去 <code>../wt-login</code> 跑一次 <code>git diff</code> 確認改得對不對。</li>
+            <li><strong>確認結束再清理</strong>：確認小幫手都停手了，再把分支合併回來、刪掉暫時資料夾，並呼叫 <code>close_agent</code> 把名額還給系統。</li>
           </ol>
         </div>
       </div>
@@ -243,14 +243,14 @@
     <!-- 04 Per-Skill Notes Explorer -->
     <section id="skills">
       <div class="eyebrow">04 / PER-SKILL NOTES</div>
-      <h2>各技能 Codex 特例探索器</h2>
+      <h2>21 個技能在 Codex 要特別注意的事</h2>
       <p class="section-desc">
-        大多數技能只需套用上方的工具對照表即可運作；以下 21 個技能在 Codex 上有額外的路徑、紀錄讀取或審查規則需要留意。點選卡片可展開實戰說明與可複製指令。
+        大多數 pstack 技能只要照上面的工具對照表就能用；但下面這 21 個技能在 Codex 上有額外的習慣或路徑要注意。點開卡片可以看白話說明、實際舉例，還能一鍵複製範例指令。
       </p>
 
       <div class="toolbar">
         <div class="search">
-          <input type="search" id="skill-search" placeholder="搜尋技能名稱或關鍵字（例如：why、reflect、arena、worktree）" aria-label="搜尋技能特例" />
+          <input type="search" id="skill-search" placeholder="搜尋技能名稱或問題（例如：why、reflect、arena、worktree）" aria-label="搜尋技能特例" />
         </div>
         <div class="count" id="skill-count">顯示 21 / 21 個技能</div>
       </div>
@@ -270,48 +270,48 @@
     <!-- 05 Models, Hook & Instructions -->
     <section id="setup">
       <div class="eyebrow">05 / MODELS, HOOKS &amp; INSTRUCTIONS</div>
-      <h2>模型配置、Hook 與設定檔</h2>
+      <h2>模型怎麼替換？Hook 跟設定檔放哪？</h2>
       <p class="section-desc">
-        pstack 技能中的 Claude 模型 slug 在 Codex 無法直接解析，需透過 <code>/setup-pstack</code> 替換為你設定的 Codex 模型，並依安裝模式確認路由 Hook 與指令檔。
+        技能裡原本寫的 <code>sonnet</code>、<code>opus</code> 是 Claude 的型號，Codex 認不得。用 <code>/setup-pstack</code> 把它們換成你習慣的 Codex 型號即可。
       </p>
 
       <div class="proof-grid">
         <div class="proof-card">
-          <div class="proof-tag">SINGLE / WORKER</div>
-          <h3>日常與實作角色</h3>
-          <p><strong>單一模型角色</strong>（程式碼、文字、一般判斷）與 <strong>Worker 模型角色</strong>（<code>feature</code>、<code>refactoring</code>）：對應你的主力快速 Codex 程式碼模型（例如 <code>gpt-6.2-sol</code>）。</p>
+          <div class="proof-tag">日常寫扣 / 一般任務</div>
+          <h3>主力快速模型</h3>
+          <p>技能裡寫「一般任務」或「實作／重構（<code>feature</code>, <code>refactoring</code>）」時，換成你平常寫程式最快、最穩的 Codex 型號。<strong>舉例</strong>：填 <code>gpt-6.2-sol</code>。</p>
         </div>
         <div class="proof-card">
-          <div class="proof-tag">STRONGEST JUDGMENT</div>
-          <h3>高風險與關鍵判斷</h3>
-          <p>預設使用最強 Claude 模型的角色（<code>strongest judgment</code>）：改用你可用的最強 Codex 模型（例如 <code>gpt-6.2-astra</code>）。</p>
+          <div class="proof-tag">關鍵決策 / 難題</div>
+          <h3>最強推理模型</h3>
+          <p>技能裡寫「最強判斷力（<code>strongest judgment</code>）」時，例如架構拍板或抓深層 bug，換成你手邊最強的 Codex 型號。<strong>舉例</strong>：填 <code>gpt-6.2-astra</code>。</p>
         </div>
         <div class="proof-card">
-          <div class="proof-tag">DIVERSE PANEL</div>
-          <h3>多模型對戰面板</h3>
-          <p><code>arena</code> 與 <code>interrogate</code> 依賴跨模型多樣性。ChatGPT 上建議預設面板：<code>gpt-6.2-astra</code>、<code>gpt-6.2-sol</code>、<code>gpt-6.1-terra</code>、<code>gpt-6-luna</code>；若僅能連到單一模型家族或無 <code>model</code> 欄位，改以調整 <code>reasoning_effort</code> 取代並在結論註記多樣性受限。</p>
+          <div class="proof-tag">多模型互相挑毛病</div>
+          <h3>對戰面板（<code>arena</code> / <code>interrogate</code>）</h3>
+          <p>多模型審查的重點是「不同模型看問題角度不同」。<strong>舉例</strong>：可用 <code>gpt-6.2-astra</code>、<code>gpt-6.2-sol</code>、<code>gpt-6.1-terra</code>、<code>gpt-6-luna</code> 混搭。如果只能連到同一種模型，就改成調不同的思考深度（<code>reasoning_effort</code>），並在結論註明「模型多樣性受限」。</p>
         </div>
       </div>
 
       <div class="two-col">
         <div class="card">
-          <h3>Session 路由 Hook</h3>
+          <h3>開場自動載入（Session Hook）</h3>
           <p>
-            原生 pstack 外掛透過 <code>session-start.sh</code>（macOS / Linux）與 <code>session-start.ps1</code>（Windows）提供與 Claude Code 相同的 <code>SessionStart</code> 路由指令。當使用者透過 <code>/hooks</code> 信任該 Hook 後，Codex 會在啟動、恢復、清除、壓縮與分叉時執行。
+            如果你是用原生外掛安裝 pstack，它會附帶 <code>session-start.sh</code>（Mac/Linux）或 <code>session-start.ps1</code>（Windows）。只要你在 Codex 透過 <code>/hooks</code> 信任它，每次開新對話、恢復或壓縮記憶時，它就會自動幫你載入規則。
           </p>
           <p>
-            Hook 會讀取 Codex 設定表中的 <code>session hook</code>（路徑見 <code>setup-pstack/references/runtimes.md</code>），設為 <code>session hook: off</code> 可停用自動注入。若是僅安裝技能（skills-only）而無外掛 Hook，請明確呼叫 <code>poteto-mode</code> 或將常駐指示寫入 <code>AGENTS.md</code>。
+            想暫時關掉自動載入，只要在設定表寫 <code>session hook: off</code>。如果你當初只裝了技能檔（沒有外掛），記得自己喊一聲 <code>poteto-mode</code>，或把常駐規則寫進 <code>AGENTS.md</code>。
           </p>
         </div>
         <div class="card">
-          <h3>指令檔案：<code>AGENTS.md</code> vs <code>CLAUDE.md</code></h3>
+          <h3>「專案說明書」要寫在哪？</h3>
           <p>
-            當任何 pstack 技能要求更新「你的指令檔（your instructions file）」時：
+            當技能叫你「更新你的指令檔（your instructions file）」時，千萬別去改 <code>CLAUDE.md</code>，因為 Codex 不會讀它！請改下面這兩個地方：
           </p>
           <ul class="clean-list">
-            <li><strong>專案層級</strong>：專案根目錄的 <code>AGENTS.md</code></li>
-            <li><strong>全域層級</strong>：<code>~/.codex/AGENTS.md</code></li>
-            <li><strong>Claude Code 對應</strong>：<code>CLAUDE.md</code>（Codex 不會讀取）</li>
+            <li><strong>只給這個專案用</strong>：專案最外層的 <code>AGENTS.md</code></li>
+            <li><strong>所有專案都要套用</strong>：家目錄下的 <code>~/.codex/AGENTS.md</code></li>
+            <li><strong>Claude Code 原本的位置</strong>：<code>CLAUDE.md</code>（在 Codex 裡無效）</li>
           </ul>
         </div>
       </div>
@@ -320,37 +320,37 @@
     <!-- 06 Sandbox & Vendored Scripts -->
     <section id="sandbox">
       <div class="eyebrow">06 / SANDBOX &amp; VENDORED SCRIPTS</div>
-      <h2>沙盒寫入與隨附腳本</h2>
+      <h2>為什麼存進度會出現 <code>EPERM</code>？怎麼解？</h2>
       <p class="section-desc">
-        <code>workspace-write</code> 沙盒會將每個可寫根目錄下的 <code>.git</code> 設為唯讀，而 linked worktree 的 Git 共用目錄更位於可寫根目錄之外，導致檢查點寫入失敗。
+        為了保護你的電腦，Codex 的 <code>workspace-write</code> 沙盒會把每個專案的 <code>.git</code> 資料夾鎖成「只能看、不能改」。但 pstack 剛好會把檢查點（checkpoint）存進 <code>.git/pstack</code>，所以就會撞牆報錯。
       </p>
 
       <div class="two-col">
         <div class="card">
-          <h3>哪些操作會遇到 <code>EPERM</code>？</h3>
+          <h3>什麼時候會被擋下來？</h3>
           <p>
-            <code>resume.mjs read</code> 僅讀取資料，在沙盒內可正常執行；但 <code>resume.mjs begin</code>、寫入檢查點筆記與產物，以及 <code>resume.mjs publish</code> 都會寫入 Git 共用目錄下的 <code>pstack/</code>，在 <code>workspace-write</code> 沙盒下會失敗並回報 <code>EPERM</code>。
+            執行 <code>resume.mjs read</code>（單純讀取舊進度）不會改東西，在沙盒裡完全正常；但只要跑 <code>resume.mjs begin</code>、寫入筆記或執行 <code>resume.mjs publish</code>，因為要寫進 <code>.git</code> 共用目錄，就會跳出 <code>EPERM</code> 權限錯誤。
           </p>
           <p>
-            <strong>若兩條授權路線皆不可用</strong>，必須直接告知使用者檢查點尚未儲存——失敗的 <code>begin</code> 或 <code>publish</code> 不可視為就緒的檢查點。
+            <strong>重要提醒</strong>：如果因為權限不足導致存檔失敗，一定要老實跟使用者說「進度還沒存起來」，千萬不能假裝已經存好了。
           </p>
         </div>
         <div class="card">
-          <h3>隨附腳本（<code>skills/poteto-mode/scripts/</code>）</h3>
+          <h3>pstack 附帶的小工具腳本</h3>
           <ul class="clean-list">
-            <li><code>watch-pr</code> / <code>ship-pr</code>：管理待合併檢查與取消，需搭配 <code>bun</code> 與 <code>gh</code>（若 forge 為 Origin 則用 <code>origin</code>）。</li>
-            <li><code>resume.mjs</code>：共用的檢查點定位器，於 Codex 透過 <code>shell</code> 執行。</li>
-            <li><code>worktree-audit.mjs</code>：依 shebang 使用 <code>node</code> 執行，掃描 <code>$CODEX_HOME/sessions</code> 與 <code>archived_sessions</code>（會匯入 <code>skills/reflect/scripts/find-transcript.mjs</code>，故需保留 <code>reflect</code> 技能）。</li>
+            <li><code>watch-pr</code> / <code>ship-pr</code>：幫你盯 PR 狀態跟取消合併，需要電腦有裝 <code>bun</code> 跟 <code>gh</code>。</li>
+            <li><code>resume.mjs</code>：用來存取跨回合進度檢查點，在 Codex 直接用 <code>shell</code> 執行。</li>
+            <li><code>worktree-audit.mjs</code>：用 <code>node</code> 執行，會掃描 <code>$CODEX_HOME/sessions</code> 檢查各個 worktree 的最後對話狀態（它會借用 <code>reflect</code> 技能的程式，所以 <code>reflect</code> 技能不要刪掉）。</li>
           </ul>
         </div>
       </div>
 
       <div class="case">
         <div class="case-left">
-          <div class="eyebrow">SANDBOX PERMISSIONS</div>
-          <h3>兩種合法寫入 Git 共用目錄的方式</h3>
+          <div class="eyebrow">SANDBOX PERMISSIONS / 兩種解法</div>
+          <h3>怎麼讓 Codex 合法寫入 <code>.git/pstack</code>？</h3>
           <p>
-            依當前的 Approval Policy 選擇對應作法。路徑請填入 <code>git rev-parse --path-format=absolute --git-common-dir</code> 回傳目錄底下的 <code>pstack</code> 資料夾。
+            先執行 <code>git rev-parse --path-format=absolute --git-common-dir</code> 取得專案的 <code>.git</code> 絕對路徑，底下加上 <code>/pstack</code> 就是你要放行的目標資料夾。
           </p>
           <div class="prompt dark-prompt">
             <code>codex exec -c 'default_permissions="pstack"'</code>
@@ -359,15 +359,15 @@
         </div>
         <div class="case-right">
           <ol>
-            <li><strong>政策為 <code>on-request</code></strong>：每次寫入檢查點時，以 <code>shell</code> 工具帶入 <code>sandbox_permissions: "require_escalated"</code> 與清楚的 <code>justification</code>，請使用者核准儲存 pstack 檢查點。</li>
-            <li><strong>政策為 <code>never</code>（無人值守）</strong>：Codex 會拒絕提權請求。請在 <code>~/.codex/config.toml</code> 定義權限設定檔（每個 repo 一行），且執行時<strong>不可</strong>加上 <code>-s</code> / <code>--sandbox</code>（否則會覆寫設定檔並失去授權）：
+            <li><strong>互動模式（會跳視窗問你，<code>on-request</code>）</strong>：每次要存進度時，讓 Codex 用 <code>shell</code> 帶上 <code>sandbox_permissions: "require_escalated"</code> 跟理由，你在畫面上按「允許」就過了。</li>
+            <li><strong>全自動模式（不會問你，<code>never</code>）</strong>：無人看管時不能跳視窗，請在 <code>~/.codex/config.toml</code> 先寫好白名單（每個專案寫一行），且啟動時<strong>不要</strong>再加 <code>-s</code> 或 <code>--sandbox</code>（加了會蓋掉白名單）：
               <pre class="inline-pre">[permissions.pstack]
 extends = ":workspace"
 
 [permissions.pstack.filesystem]
-"/absolute/path/to/repo/.git/pstack" = "write"</pre>
+"/你的專案完整路徑/.git/pstack" = "write"</pre>
             </li>
-            <li><strong>Worktree 注意事項</strong>：在 <code>":project_roots"</code> 下寫相對路徑 <code>.git/pstack</code> 僅適用於主 checkout；在 linked worktree 中 <code>.git</code> 是檔案而非目錄，會導致沙盒無法啟動任何指令。</li>
+            <li><strong>避雷提醒</strong>：不要在 <code>":project_roots"</code> 裡寫相對路徑 <code>.git/pstack</code>！這招只對主資料夾有效；在 linked worktree 裡 <code>.git</code> 其實是一個檔案而不是資料夾，寫相對路徑會讓沙盒直接掛掉無法啟動。</li>
           </ol>
         </div>
       </div>
@@ -376,8 +376,8 @@ extends = ":workspace"
     <!-- 07 Original Reference -->
     <section id="source">
       <div class="eyebrow">07 / ORIGINAL REFERENCE</div>
-      <h2>完整原始文件對照</h2>
-      <p class="section-desc">需要核對英文原文細節時，可直接展開下方 <code>v0.9.176</code> 版本的完整 <code>codex-tools.md</code>。</p>
+      <h2>完整英文原文對照</h2>
+      <p class="section-desc">如果想核對最精確的參數名稱或原文細節，可以展開下方 <code>v0.9.176</code> 版本的完整 <code>codex-tools.md</code>。</p>
 
       <details class="version-notes" id="raw-doc-details">
         <summary class="raw-summary">
@@ -393,7 +393,7 @@ extends = ":workspace"
 
     <footer>
       <div>
-        整理自 <a href="https://github.com/michael-denyer/pstack-claude/blob/v0.9.176/plugins/pstack/skills/poteto-mode/references/codex-tools.md" target="_blank" rel="noopener noreferrer">michael-denyer/pstack-claude (v0.9.176)</a> · 非官方繁體中文 Codex 對照手冊
+        整理自 <a href="https://github.com/michael-denyer/pstack-claude/blob/v0.9.176/plugins/pstack/skills/poteto-mode/references/codex-tools.md" target="_blank" rel="noopener noreferrer">michael-denyer/pstack-claude (v0.9.176)</a> · 非官方繁體中文 Codex 白話對照手冊
       </div>
       <a href="#intro">回到頂端 ↑</a>
     </footer>
